@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Mon profil | ScholarSpace{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+
+    <div class="profile-header">
+        <h1>Bienvenue, {{ user.username }} !</h1>
+        <p>{{ user.email }}</p>
+        <span>Mon espace personnel ScholarSpace</span>
+    </div>
+
+    <div class="profile-actions">
+        <a href="{% url 'upload_book' %}" class="primary-btn">
+            + Déposer un livre
+        </a>
+
+        <a href="{% url 'upload_article' %}" class="primary-btn">
+            + Déposer un article
+        </a>
+    </div>
+
+    <h2>Mes livres</h2>
+
+    <div class="profile-list">
+        {% for book in books %}
+            <div class="profile-item">
+                <h3>{{ book.titre }}</h3>
+                <p>{{ book.auteur }}</p>
+
+                <span class="status {{ book.status }}">
+                    {{ book.get_status_display }}
+                </span>
+            </div>
+        {% empty %}
+            <p>Vous n'avez pas encore déposé de livre.</p>
+        {% endfor %}
+    </div>
+
+    <h2>Mes articles scientifiques</h2>
+
+    <div class="profile-list">
+        {% for article in articles %}
+            <div class="profile-item">
+                <h3>{{ article.titre }}</h3>
+                <p>{{ article.auteurs }}</p>
+
+                <span class="status {{ article.status }}">
+                    {{ article.get_status_display }}
+                </span>
+            </div>
+        {% empty %}
+            <p>Vous n'avez pas encore déposé d'article.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

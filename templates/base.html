@@ -1,0 +1,75 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ScholarSpace{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+
+    <a href="{% url 'home' %}" class="logo">
+        Scholar<span>Space</span>
+    </a>
+
+    <nav>
+        <a href="{% url 'home' %}">Accueil</a>
+        <a href="{% url 'home' %}#livres">Livres</a>
+        <a href="{% url 'home' %}#articles">Articles</a>
+    </nav>
+
+    <div class="nav-auth">
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="login-link">
+                     Mon profil
+            </a>
+
+            <span class="welcome-user">
+                Bonjour, {{ user.username }}
+            </span>
+
+            {% if user.is_staff %}
+                <a href="/admin/" class="login-btn">
+                    Administration
+                </a>
+            {% endif %}
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    Déconnexion
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}" class="login-link">
+                Connexion
+            </a>
+
+            <a href="{% url 'register' %}" class="login-btn">
+                Inscription
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 ScholarSpace — Votre espace de savoir.</p>
+    </footer>
+
+</body>
+</html>

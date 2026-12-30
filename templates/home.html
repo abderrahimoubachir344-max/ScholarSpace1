@@ -1,0 +1,162 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Accueil | ScholarSpace{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="subtitle">LA CONNAISSANCE À PORTÉE DE MAIN</p>
+
+        <h1>
+            Découvrez un monde<br>
+            de <span>connaissances.</span>
+        </h1>
+
+        <p class="description">
+            Explorez une bibliothèque numérique de livres
+            et d'articles scientifiques. Apprenez, recherchez
+            et partagez vos connaissances.
+        </p>
+
+        <a href="#livres" class="primary-btn">
+            Explorer la bibliothèque →
+        </a>
+    </div>
+</section>
+
+
+<section class="search-section">
+    <h2>Que souhaitez-vous découvrir ?</h2>
+
+    <form method="GET" action="{% url 'home' %}" class="search-form">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Titre, auteur, sujet..."
+        >
+
+        <select name="type">
+            <option value="all"
+                {% if selected_type == 'all' %}selected{% endif %}>
+                Tous les documents
+            </option>
+
+            <option value="books"
+                {% if selected_type == 'books' %}selected{% endif %}>
+                Livres
+            </option>
+
+            <option value="articles"
+                {% if selected_type == 'articles' %}selected{% endif %}>
+                Articles
+            </option>
+        </select>
+
+        <input
+            type="text"
+            name="category"
+            value="{{ selected_category }}"
+            placeholder="Catégorie ou domaine..."
+        >
+
+        <button type="submit">Rechercher</button>
+
+    </form>
+
+    {% if query or selected_category %}
+        <p class="search-results">
+            Résultats de recherche pour :
+            <strong>{{ query }} {{ selected_category }}</strong>
+        </p>
+    {% endif %}
+</section>
+
+
+<section class="content-section" id="livres">
+    <div class="section-heading">
+        <div>
+            <p class="subtitle">NOTRE COLLECTION</p>
+            <h2>Bibliothèque numérique</h2>
+        </div>
+    </div>
+
+    <div class="books-grid">
+    {% for book in books %}
+        <div class="book-card">
+
+            {% if book.couverture %}
+                <img src="{{ book.couverture.url }}" alt="{{ book.titre }}">
+            {% else %}
+                <div class="book-placeholder">📚</div>
+            {% endif %}
+
+            <div class="book-info">
+                <h3>{{ book.titre }}</h3>
+                <p class="author">Par {{ book.auteur }}</p>
+                <p>{{ book.description|truncatewords:20 }}</p>
+                <span class="category">{{ book.categorie }}</span>
+
+                <a href="{{ book.fichier_pdf.url }}"
+                   target="_blank" class="read-btn">
+                    Consulter le PDF
+                </a>
+            </div>
+
+        </div>
+    {% empty %}
+        <div class="empty-card">
+            <h3>📚 Aucun livre disponible</h3>
+            <p>Les livres approuvés apparaîtront ici.</p>
+        </div>
+    {% endfor %}
+</div>
+            Retrouvez prochainement une collection de livres
+            dans différents domaines.
+        </p>
+    </div>
+</section>
+
+<section class="content-section articles-section" id="articles">
+    <div class="section-heading">
+        <div>
+            <p class="subtitle">RECHERCHE SCIENTIFIQUE</p>
+            <h2>Articles scientifiques</h2>
+        </div>
+    </div>
+
+    <div class="articles-grid">
+    {% for article in articles %}
+        <div class="article-card">
+
+            <div class="article-info">
+                <span class="category">{{ article.domaine }}</span>
+
+                <h3>{{ article.titre }}</h3>
+
+                <p class="author">
+                    Par {{ article.auteurs }}
+                </p>
+
+                <p>{{ article.resume|truncatewords:30 }}</p>
+
+                <a href="{{ article.fichier_pdf.url }}"
+                   target="_blank" class="read-btn">
+                    Lire l'article →
+                </a>
+            </div>
+
+        </div>
+    {% empty %}
+        <div class="empty-card">
+            <h3>🔬 Aucun article disponible</h3>
+            <p>Les articles approuvés apparaîtront ici.</p>
+        </div>
+    {% endfor %}
+</div>
+</section>
+
+{% endblock %}

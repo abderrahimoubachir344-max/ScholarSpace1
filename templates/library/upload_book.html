@@ -1,0 +1,23 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Ajouter un livre | ScholarSpace{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <h1>Déposer un livre</h1>
+        <p>Partagez un livre avec la communauté.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary-btn">
+                Envoyer le livre
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
