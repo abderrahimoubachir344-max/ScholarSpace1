@@ -1,0 +1,103 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ article.titre }} - ScholarSpace{% endblock %}
+
+{% block content %}
+
+<style>
+.article-page {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.article-page h1 {
+    color: #2457a7;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.article-info {
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.article-resume {
+    background: #eff6ff;
+    padding: 18px;
+    border-left: 4px solid #2457a7;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.article-content {
+    color: #334155;
+    font-size: 17px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.article-content h2 {
+    color: #2457a7;
+    margin-top: 25px;
+}
+
+.article-content h3 {
+    color: #334155;
+    margin-top: 20px;
+}
+
+.article-content img {
+    max-width: 100%;
+}
+
+.pdf-link {
+    display: inline-block;
+    background: #2457a7;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 25px;
+}
+</style>
+
+<div class="article-page">
+
+    <h1>{{ article.titre }}</h1>
+
+    <div class="article-info">
+        <p><strong>Auteurs :</strong> {{ article.auteurs }}</p>
+        <p><strong>Domaine :</strong> {{ article.domaine }}</p>
+        <p><strong>Date :</strong> {{ article.date_publication|date:"d/m/Y" }}</p>
+    </div>
+
+    <div class="article-resume">
+        <h3>Résumé</h3>
+        <p>{{ article.resume }}</p>
+    </div>
+
+    {% if article.contenu %}
+        <div class="article-content">
+            {{ article.contenu|safe }}
+        </div>
+    {% endif %}
+
+    {% if article.fichier_pdf %}
+        <a href="{{ article.fichier_pdf.url }}"
+           target="_blank"
+           class="pdf-link">
+            Consulter le PDF
+        </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

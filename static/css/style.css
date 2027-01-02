@@ -519,3 +519,125 @@ footer {
     color: #64748b;
     font-size: 14px;
 }
+
+/* ===== ScholarBot ===== */
+
+.chatbot-section {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.chatbot-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.chatbot-header h1 {
+    color: #2457a7;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.chatbot-header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.chat-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    min-height: 400px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.bot-message {
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    max-width: 80%;
+    color: #334155;
+}
+
+.bot-message strong {
+    color: #2457a7;
+}
+
+.user-message {
+    background: #2457a7;
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 20px 0 20px auto;
+    max-width: 80%;
+}
+
+.user-message strong {
+    color: #ffffff;
+}
+
+.bot-message p,
+.user-message p {
+    margin: 8px 0 0;
+    line-height: 1.7;
+}
+
+.chat-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+.chat-form textarea {
+    flex: 1;
+    resize: vertical;
+    min-height: 55px;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.chat-form textarea:focus {
+    border-color: #2457a7;
+}
+
+.chat-form button {
+    background: #2457a7;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.chat-form button:hover {
+    background: #173d7a;
+}
+
+@media (max-width: 600px) {
+    .chat-form {
+        flex-direction: column;
+    }
+
+    .chat-form button {
+        padding: 14px;
+    }
+
+    .bot-message,
+    .user-message {
+        max-width: 95%;
+    }
+}
+body {
+    background-color: red !important;
+}

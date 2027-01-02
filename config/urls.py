@@ -26,6 +26,7 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('library/', include('library.urls')),
     path('articles/', include('articles.urls')),
+    path('scholarbot/', include('ai_assistant.urls')),
 ]
 
 if settings.DEBUG:

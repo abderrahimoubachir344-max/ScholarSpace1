@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Résumé IA - ScholarSpace{% endblock %}
+
+{% block content %}
+
+<div style="max-width:900px; margin:50px auto; padding:25px;">
+
+    <h1 style="color:#2457a7;">Résumé automatique</h1>
+
+    <h2>{{ title }}</h2>
+
+    {% if error %}
+        <div style="background:#fee2e2; padding:18px;
+        border-radius:10px; color:#991b1b;">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if summary %}
+        <div style="background:#f1f5f9; padding:25px;
+        border-radius:12px; line-height:1.9;">
+
+            <h3 style="color:#2457a7;">Résumé généré par ScholarBot</h3>
+
+            {{ summary|linebreaks }}
+
+        </div>
+    {% endif %}
+
+    <a href="{% url 'home' %}"
+       style="display:inline-block; margin-top:20px;
+       background:#2457a7; color:white; padding:12px 20px;
+       border-radius:8px; text-decoration:none;">
+        Retour à la bibliothèque
+    </a>
+
+</div>
+
+{% endblock %}

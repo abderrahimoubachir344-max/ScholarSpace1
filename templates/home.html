@@ -105,6 +105,15 @@
                     Consulter le PDF
                 </a>
             </div>
+            
+          <form method="POST"
+                    action="{% url 'generate_summary' 'book' book.id %}">
+                       {% csrf_token %}
+
+                          <button type="submit">
+                            Générer un résumé IA
+                            </button>
+            </form>
 
         </div>
     {% empty %}
@@ -142,12 +151,19 @@
                 </p>
 
                 <p>{{ article.resume|truncatewords:30 }}</p>
-
-                <a href="{{ article.fichier_pdf.url }}"
-                   target="_blank" class="read-btn">
-                    Lire l'article →
-                </a>
+                <a href="{% url 'article_detail' article.id %}">
+                      Lire l'article
+                
             </div>
+            
+<form method="POST"
+      action="{% url 'generate_summary' 'article' article.id %}">
+    {% csrf_token %}
+
+    <button type="submit">
+        Générer un résumé IA
+    </button>
+</form>
 
         </div>
     {% empty %}

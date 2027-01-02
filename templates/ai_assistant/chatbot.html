@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+
+{% block title %}ScholarBot - ScholarSpace{% endblock %}
+
+{% block content %}
+
+<section class="chatbot-section">
+
+    <div class="chatbot-header">
+        <h1>ScholarBot</h1>
+        <p>Votre assistant intelligent pour les études et la recherche scientifique.</p>
+    </div>
+
+    <div class="chat-container">
+
+        <div class="bot-message">
+            <strong>ScholarBot</strong>
+            <p>
+                Bonjour ! Je suis ScholarBot.
+                Posez-moi vos questions sur les études,
+                les livres et la recherche scientifique.
+            </p>
+        </div>
+
+        {% if question %}
+        <div class="user-message">
+            <strong>Vous</strong>
+            <p>{{ question }}</p>
+        </div>
+        {% endif %}
+
+        {% if reponse %}
+        <div class="bot-message">
+            <strong>ScholarBot</strong>
+            <p>{{ reponse|linebreaksbr }}</p>
+        </div>
+        {% endif %}
+
+        <form method="POST" class="chat-form">
+            {% csrf_token %}
+
+            <textarea
+                name="question"
+                placeholder="Écrivez votre question..."
+                rows="2"
+                required
+            ></textarea>
+
+            <button type="submit">Envoyer</button>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

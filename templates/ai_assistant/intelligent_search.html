@@ -1,0 +1,79 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Recherche intelligente - ScholarSpace{% endblock %}
+
+{% block content %}
+
+<div style="max-width:900px; margin:50px auto; padding:20px;">
+
+    <h1 style="color:#2457a7;">Recherche intelligente</h1>
+
+    <p>
+        Posez une question et découvrez les informations
+        disponibles dans notre bibliothèque numérique.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <textarea
+            name="question"
+            rows="3"
+            required
+            placeholder="Ex : Quels documents parlent du Deep Learning ?"
+            style="width:100%; padding:15px; border:1px solid #ccc;
+            border-radius:10px; box-sizing:border-box;"
+        >{{ question }}</textarea>
+
+        <button
+            type="submit"
+            style="margin-top:12px; padding:12px 25px;
+            background:#2457a7; color:white; border:0;
+            border-radius:8px; cursor:pointer;"
+        >
+            Rechercher avec l'IA
+        </button>
+    </form>
+
+    {% if reponse %}
+    <div style="margin-top:30px; padding:22px;
+    background:#f1f5f9; border-radius:12px;">
+
+        <h2 style="color:#2457a7;">Réponse de ScholarBot</h2>
+
+        <p style="line-height:1.8;">
+            {{ reponse|linebreaksbr }}
+        </p>
+
+    </div>
+    {% endif %}
+
+    {% if documents %}
+    <div style="margin-top:30px;">
+
+        <h2>Documents consultés</h2>
+
+        {% for document in documents %}
+        <div style="padding:15px; margin:12px 0;
+        border:1px solid #e2e8f0; border-radius:10px;">
+
+            <strong>{{ document.titre }}</strong>
+
+            <p>{{ document.type }}</p>
+
+            {% if document.url %}
+                <a href="{{ document.url }}" target="_blank">
+                    Consulter le document
+                </a>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

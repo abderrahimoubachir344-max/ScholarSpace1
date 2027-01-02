@@ -1,23 +1,170 @@
 
 {% extends 'base.html' %}
 
-{% block title %}Ajouter un article | ScholarSpace{% endblock %}
+{% block title %}Rédiger un article - ScholarSpace{% endblock %}
 
 {% block content %}
-<section class="auth-section">
-    <div class="auth-card">
-        <h1>Déposer un article</h1>
-        <p>Partagez votre publication scientifique.</p>
 
-        <form method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
+<div class="container">
 
-            {{ form.as_p }}
+    <h1>Rédiger un article scientifique</h1>
 
-            <button type="submit" class="primary-btn">
-                Envoyer l'article
-            </button>
-        </form>
+    <p>
+        Partagez vos connaissances et vos recherches
+        avec la communauté ScholarSpace.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div>
+            <label>Titre de l'article</label>
+            {{ form.titre }}
+        </div>
+
+        <div>
+            <label>Auteurs</label>
+            {{ form.auteurs }}
+        </div>
+
+        <div>
+            <label>Domaine scientifique</label>
+            {{ form.domaine }}
+        </div>
+
+        <div>
+            <label>Résumé</label>
+            {{ form.resume }}
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" id="articleForm">
+
+<div class="editor-section">
+    <label><strong>Contenu de votre article</strong></label>
+
+    <div class="editor-toolbar">
+        <button type="button" onmousedown="event.preventDefault()" onclick="formatText('bold')"><b>B</b></button>
+
+        <button type="button" onmousedown="event.preventDefault()" onclick="formatText('italic')"><i>I</i></button>
+
+        <button type="button" onmousedown="event.preventDefault()" onclick="formatText('underline')"><u>U</u></button>
+
+        <button type="button" onmousedown="event.preventDefault()" onclick="formatText('insertUnorderedList')">• Liste</button>
+
+        <button type="button" onmousedown="event.preventDefault()" onclick="formatText('insertOrderedList')">1. Liste</button>
+
+        <select onchange="formatHeading(this.value); this.value='';">
+            <option value="">Format du texte</option>
+            <option value="h2">Titre 1</option>
+            <option value="h3">Titre 2</option>
+            <option value="p">Paragraphe</option>
+        </select>
     </div>
-</section>
+
+    <div id="articleEditor"
+         contenteditable="true"
+         class="article-editor">
+        <p>Commencez à rédiger votre article ici...</p>
+    </div>
+
+    <textarea name="contenu" id="articleContent" hidden></textarea>
+</div>
+
+<script>
+function formatText(command) {
+    document.execCommand(command, false, null);
+    document.getElementById('articleEditor').focus();
+}
+
+function formatHeading(tag) {
+    if (!tag) return;
+
+    document.execCommand('formatBlock', false, tag);
+    document.getElementById('articleEditor').focus();
+}
+
+document.getElementById('articleForm').addEventListener('submit', function(event) {
+    const editor = document.getElementById('articleEditor');
+    const content = editor.innerHTML;
+
+    document.getElementById('articleContent').value = content;
+
+    if (!editor.innerText.trim()) {
+        event.preventDefault();
+        alert("Veuillez rédiger le contenu de votre article.");
+    }
+});
+</script>
+
+
+        <div>
+            <label>Fichier PDF (facultatif)</label>
+            {{ form.fichier_pdf }}
+        </div>
+
+        <button type="submit">
+            Envoyer pour validation
+        </button>
+
+    </form>
+
+</div>
+
+<style>
+.editor-section {
+    margin: 25px 0;
+}
+
+.editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px 10px 0 0;
+}
+
+.editor-toolbar button,
+.editor-toolbar select {
+    padding: 8px 13px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.editor-toolbar button:hover {
+    background: #dbeafe;
+}
+
+.article-editor {
+    min-height: 350px;
+    padding: 20px;
+    border: 1px solid #cbd5e1;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: white;
+    line-height: 1.8;
+    font-size: 16px;
+    outline: none;
+}
+
+.article-editor:focus {
+    border-color: #2457a7;
+}
+
+.article-editor h2 {
+    color: #2457a7;
+    font-size: 25px;
+}
+
+.article-editor h3 {
+    color: #334155;
+    font-size: 20px;
+}
+</style>
+
+
 {% endblock %}

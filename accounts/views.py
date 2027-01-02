@@ -72,3 +72,22 @@ def profile_view(request):
     }
 
     return render(request, 'accounts/profile.html', context)
+
+@login_required
+def dashboard_view(request):
+    books = Book.objects.filter(
+        uploaded_by=request.user
+    ).order_by('-date_ajout')
+
+    articles = Article.objects.filter(
+        uploaded_by=request.user
+    ).order_by('-date_publication')
+
+    context = {
+        'books': books,
+        'articles': articles,
+        'books_count': books.count(),
+        'articles_count': articles.count(),
+    }
+
+    return render(request, 'accounts/dashboard.html', context)

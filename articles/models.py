@@ -15,8 +15,15 @@ class Article(models.Model):
     resume = models.TextField()
 
     fichier_pdf = models.FileField(
-        upload_to='articles/pdfs/'
-    )
+    upload_to='articles/pdfs/',
+    blank=True,
+    null=True
+)
+
+    contenu = models.TextField(
+    blank=True,
+    verbose_name="Contenu de l'article"
+)
 
     domaine = models.CharField(max_length=100)
 
